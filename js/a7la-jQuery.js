@@ -320,6 +320,7 @@
         });
     }
 
+    
     $(document).ready(function() {
         initSquareAwardsBox();
         setTimeout(initSquareAwardsBox, 250);
