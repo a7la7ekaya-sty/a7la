@@ -238,3 +238,91 @@
         }
     });
 })(jQuery);
+
+
+
+(function($) {
+    function initSquareAwardsBox() {
+        $('.a7la7ekaya-postbit-details').each(function() {
+            var dl = $(this);
+            if (dl.find('.a7la7ekaya-awards-square-box').length) return;
+
+            var pills = dl.children('.a7la7ekaya-detail-pill');
+            var titlePill = null;
+            var awardsPill = null;
+
+            if (pills.length) {
+                pills.each(function(idx) {
+                    var p = $(this);
+                    if ($.trim(p.text()).indexOf('أوسمة العضو') > -1) {
+                        titlePill = p;
+                        if (pills.eq(idx + 1).length) {
+                            awardsPill = pills.eq(idx + 1);
+                        }
+                        return false;
+                    }
+                });
+            } else {
+                dl.children('dd').each(function() {
+                    var dd = $(this);
+                    if ($.trim(dd.text()).indexOf('أوسمة العضو') > -1) {
+                        titlePill = dd.prev('dt').add(dd);
+                        var nextDt = dd.next('dt');
+                        var nextDd = nextDt.length ? nextDt.next('dd') : dd.next('dd');
+                        if (nextDd.length) {
+                            awardsPill = nextDt.add(nextDd);
+                        }
+                        return false;
+                    }
+                });
+            }
+
+            if (!awardsPill || !awardsPill.length) return;
+
+            var imgs = awardsPill.find('img');
+            if (!imgs.length) return;
+
+            var group1 = $('<div class="a7la7ekaya-awards-group"></div>');
+            imgs.each(function() {
+                var img = $(this).clone();
+                img.removeAttr('width').removeAttr('height');
+                var link = $(this).closest('a');
+                var frame = $('<div class="a7la7ekaya-award-frame"></div>');
+
+                if (link.length && link.closest('.a7la7ekaya-detail-pill, dd').is(awardsPill)) {
+                    var aClone = $('<a target="_blank" rel="noopener noreferrer"></a>').attr('href', link.attr('href'));
+                    aClone.append(img);
+                    frame.append(aClone);
+                } else {
+                    frame.append(img);
+                }
+
+                var item = $('<div class="a7la7ekaya-award-item"></div>').append(frame);
+                group1.append(item);
+            });
+
+            var group2 = group1.clone().addClass('is-clone').attr('aria-hidden', 'true');
+            var duration = Math.max(8, imgs.length * 4) + 's';
+
+            var track = $('<div class="a7la7ekaya-awards-track"></div>')
+                .css('animation-duration', duration)
+                .append(group1)
+                .append(group2);
+
+            var viewport = $('<div class="a7la7ekaya-awards-viewport"></div>').append(track);
+            var box = $('<div class="a7la7ekaya-awards-square-box"></div>')
+                .append('<div class="a7la7ekaya-awards-square-head">۩۩ أوسمة العضو ۩۩</div>')
+                .append(viewport);
+
+            titlePill.first().before(box);
+            titlePill.remove();
+            awardsPill.remove();
+        });
+    }
+
+    $(document).ready(function() {
+        initSquareAwardsBox();
+        setTimeout(initSquareAwardsBox, 250);
+        setTimeout(initSquareAwardsBox, 800);
+    });
+})(jQuery);
