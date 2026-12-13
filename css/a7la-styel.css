@@ -3826,3 +3826,91 @@ a.quick-reply-btn.quick-reply-upload {
         font-size: 0.76rem !important;
     }
 }
+
+
+
+.a7la7ekaya-lm-input-wrap {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 0 12px !important;
+    height: 46px !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+}
+
+.a7la7ekaya-lm-input-wrap .password-container {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    position: static !important;
+}
+
+.a7la7ekaya-lm-input-wrap input {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    text-align: right !important;
+    direction: rtl !important;
+    font-family: inherit !important;
+    font-size: 0.92rem !important;
+    box-sizing: border-box !important;
+}
+
+.a7la7ekaya-lm-input-wrap input::placeholder {
+    text-align: right !important;
+    opacity: 0.75 !important;
+}
+
+
+.a7la7ekaya-lm-input-wrap input::-ms-reveal,
+.a7la7ekaya-lm-input-wrap input::-ms-clear {
+    display: none !important;
+}
+
+.a7la7ekaya-lm-input-wrap input:-webkit-autofill,
+.a7la7ekaya-lm-input-wrap input:-webkit-autofill:hover,
+.a7la7ekaya-lm-input-wrap input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--bg-node, #f7faf8) inset !important;
+    -webkit-text-fill-color: var(--text-main, #0f1f18) !important;
+    border-radius: 6px !important;
+    transition: background-color 5000s ease-in-out 0s !important;
+}
+
+.a7la7ekaya-lm-input-wrap:has(.password-container) .a7la7ekaya-lm-eye {
+    display: none !important;
+}
+
+
+.a7la7ekaya-lm-input-wrap .password-container > i.material-symbols-outlined,
+.a7la7ekaya-lm-eye {
+    flex-shrink: 0 !important;
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 20px !important;
+    color: var(--text-muted, #64748b) !important;
+    cursor: pointer !important;
+    user-select: none !important;
+    transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+.a7la7ekaya-lm-input-wrap .password-container > i.material-symbols-outlined:hover,
+.a7la7ekaya-lm-eye:hover {
+    background: rgba(0, 0, 0, 0.06) !important;
+    color: var(--accent, #059669) !important;
+}
