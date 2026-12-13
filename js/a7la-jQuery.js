@@ -44,7 +44,7 @@
                 '<div class="a7la7ekaya-fbm-body">' +
                     '<label for="a7la7ekayaFbmUrl">ضع رابط فيديو أو ريلز فيسبوك:</label>' +
                     '<input type="url" id="a7la7ekayaFbmUrl" class="a7la7ekaya-fbm-input" placeholder="https://www.facebook.com/.../videos/..." />' +
-                    '<div class="a7la7ekaya-fbm-hint">يدعم روابط الفيديو (videos) والمشاهدة (watch) والريلز (reel). للتشغيل المباشر بدون طلب تسجيل دخول، استخدم الرابط الكامل وتأكد أن الفيديو عام (Public).</div>' +
+                    '<div class="a7la7ekaya-fbm-hint">يدعم روابط الفيديو (videos) والمشاهدة (watch) والريلز (reel). برمجة و تصميم الطائر الحر</div>' +
                     '<div class="a7la7ekaya-fbm-err" id="a7la7ekayaFbmErr">يرجى إدخال رابط فيديو فيسبوك صحيح يبدأ بـ https://</div>' +
                     '<button type="button" class="a7la7ekaya-fbm-submit" id="a7la7ekayaFbmInsert">إدراج الفيديو في المحرر</button>' +
                 '</div>' +
